@@ -35,3 +35,44 @@ Folder `p12` di repository `pt-NPM` berisi `lab_rekursi.cpp`. Lihat Modul Pertem
 ## Deklarasi AI
 
 Tuliskan AI yang digunakan, prompt, dan umpan balik AI
+
+menggunakan chatgpt lagi untuk belajar mempush ke github melalui git bash untuk isi gitbash yang saya tulis atau pahami seperti berikut 
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        p12/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
+$ git add p12
+warning: in the working copy of 'p12/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'p12/lab_rekursi.cpp', LF will be replaced by CRLF the next time Git touches it
+
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
+$ git add p12
+
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
+$ git commit -m "Tugas Pertemuan P12 (Terlambat)"
+[main ea861a9] Tugas Pertemuan P12 (Terlambat)
+ 2 files changed, 194 insertions(+)
+ create mode 100644 p12/README.md
+ create mode 100644 p12/lab_rekursi.cpp
+
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
+$ git push origin main
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 2.98 KiB | 2.98 MiB/s, done.
+Total 5 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/Yaa-star/pt-2510010319.git
+   fd9f1de..ea861a9  main -> main
+
+Lenovo LOQ@Arr MINGW64 ~/Documents/pt-2510010319 (main)
