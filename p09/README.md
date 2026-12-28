@@ -42,3 +42,8 @@ Folder `p09` di repository `pt-NPM` berisi `sinilai_v07.cpp`. Lihat Modul Pertem
 Tuliskan AI yang digunakan, prompt, dan umpan balik AI
 
 menggunakan chatgpt untuk menanyakan variabel yang tidak saya pahami agar bisa mendapat penjelasan lebih lannjut contohnya seperti kenapa bisa setelah void ada variabel di dalam kurung
+
+Juga menggunakan Claude. Prompt: "bantu aku mengerjakan ini step by step sampai selesai agar aku paham",
+"coba berikan yang todo 2 yang sudah jadinya", "sudah benar semua?".
+Umpan balik: Claude menjelaskan tiap TODO, memberikan kode (antara lain bacaNama, bacaData,
+bacaJumlah, bacaKomponen, hurufMutu), memperbaiki kesalahan saya, dan menguji keluaran terhadap v0.6.
