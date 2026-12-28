@@ -1,5 +1,7 @@
 // SiNilai v0.7: v0.6 yang dipecah menjadi fungsi. Perilakunya HARUS sama persis dengan v0.6
-// (uji dengan contoh_masukan.txt yang sama). Fungsi main dan semua prototipe sudah jadi.
+// (uji dengan contoh_masukan.txt yang sama). Fungsi main dan semua prototipe sudah jadi; tiga fungsi
+// sudah diisi sebagai contoh. Enam TODO adalah memindahkan potongan v0.6 milikmu ke dalam fungsi.
+// Sampai semua TODO selesai, baseline kelas memberi warning unused parameter; itu wajar.
 #include <cctype>
 #include <iomanip>
 #include <iostream>
@@ -7,7 +9,8 @@
 
 using namespace std;
 
-// Konstanta global yang tidak pernah berubah aman dan lazim. Yang dihindari adalah VARIABEL global.
+// Konstanta bobot dibagi lewat parameter? Tidak perlu: konstanta global yang tidak pernah berubah
+// aman dan lazim. Yang dihindari adalah VARIABEL global.
 const double BOBOT_KEHADIRAN = 0.10;
 const double BOBOT_MINGGUAN = 0.45;
 const double BOBOT_UTS = 0.25;
@@ -90,84 +93,91 @@ int bacaJumlah() {
     return jumlah;
 }
 
-// Membaca nama (divalidasi), merapikannya menjadi Huruf Besar Di Awal Kata, lalu mengembalikannya.
+// TODO 2: pindahkan pembacaan nama v0.6 (do-while validasi + perapian Huruf Besar Di Awal Kata) ke sini.
+//         Fungsi ini TIDAK menerima parameter: nama dibuat di dalam dan dikembalikan lewat return.
 string bacaNama() {
     string nama;
-    bool nama_valid;
+    bool sah = false;
 
-    do {
-        nama_valid = true;
-        bool ada_huruf = false;
+        do {
+            cout << "Nama      : ";
+            getline(cin, nama);
 
-        cout << "Nama      : ";
-        getline(cin, nama);
+            bool ada_isi = false;
+            bool ada_angka = false;
 
-        if (nama.empty()) {
-            nama_valid = false;
-        }
+            for (string::size_type j = 0; j < nama.length(); j++) {
+                unsigned char karakter =
+                    static_cast<unsigned char>(nama[j]);
 
-        for (size_t j = 0; j < nama.length(); j++) {
-            unsigned char karakter = static_cast<unsigned char>(nama[j]);
+                if (!isspace(karakter)) {
+                    ada_isi = true;
+                }
 
-            if (isalpha(karakter)) {
-                ada_huruf = true;
-            } else if (karakter != ' ') {
-                nama_valid = false;
+                if (isdigit(karakter)) {
+                    ada_angka = true;
+                }
+            }
+
+            if (!ada_isi) {
+                cout << "Nama tidak boleh kosong atau hanya spasi.\n";
+            } else if (ada_angka) {
+                cout << "Nama tidak boleh mengandung angka.\n";
+            } else {
+                sah = true;
+            }
+
+        } while (!sah);
+
+        bool awal_kata = true;
+
+        for (string::size_type j = 0; j < nama.length(); j++) {
+            unsigned char karakter =
+                static_cast<unsigned char>(nama[j]);
+
+            if (isspace(karakter)) {
+                awal_kata = true;
+            } else if (awal_kata) {
+                nama[j] = static_cast<char>(toupper(karakter));
+                awal_kata = false;
+            } else {
+                nama[j] = static_cast<char>(tolower(karakter));
             }
         }
 
-        if (!ada_huruf) {
-            nama_valid = false;
-        }
-
-        if (!nama_valid) {
-            cout << "Peringatan! Nama tidak boleh kosong, hanya spasi, "
-                 << "mengandung angka, atau simbol.\n";
-        }
-
-    } while (!nama_valid);
-
-    bool awal_kata = true;
-
-    for (size_t j = 0; j < nama.length(); j++) {
-        unsigned char karakter = static_cast<unsigned char>(nama[j]);
-
-        if (karakter == ' ') {
-            awal_kata = true;
-        } else if (awal_kata) {
-            nama[j] = static_cast<char>(toupper(karakter));
-            awal_kata = false;
-        } else {
-            nama[j] = static_cast<char>(tolower(karakter));
-        }
+        cout << "Nama Tersimpan : " << nama << "\n";
+        return nama;
     }
 
-    return nama;
-}
-
-// Membaca satu angka 0..100 dengan aman; label dipakai pada prompt dan pesan penolakan.
+// TODO 1: pindahkan SATU salinan pembacaan aman v0.6 ke sini, dengan label dari parameter.
+//         Pola: cetak label lalu ": ", baca, while (cin.fail() || di luar 0..100) { clear; ignore; pesan; baca lagi }.
+//         Pesan penolakan: "Harus angka 0 sampai 100. " diikuti label dan ": ". Kembalikan nilai yang sah.
 double bacaKomponen(string label) {
     double nilai = 0;
-    cout << label << ": ";
+    cout << label << "(0-100): ";
     cin >> nilai;
     while (cin.fail() || nilai < 0 || nilai > 100) {
         cin.clear();
         cin.ignore(1000, '\n');
-        cout << "Harus angka 0 sampai 100. " << label << ": ";
+        cout << "Harus berupa Angka 0 Sampai 100. \n ";
+        cout << label << ": ";
         cin >> nilai;
     }
     return nilai;
 }
 
-// Mengisi keenam variabel milik main lewat parameter referensi (tanpa return).
+// TODO 3: isi keenam parameter referensi: nama dari bacaNama(), npm dengan getline, empat komponen
+//         dari bacaKomponen dengan label "Kehadiran ", "Mingguan  ", "UTS       ", "UAS       " (sejajar),
+//         lalu cin.ignore(1000, '\n') supaya getline nama mahasiswa berikutnya bersih.
+//         Perhatikan: tidak ada return, tetapi keenam variabel milik main terisi. Itulah referensi.
 void bacaData(string& nama, string& npm, double& kehadiran, double& mingguan, double& uts, double& uas) {
     nama = bacaNama();
     cout << "NPM       : ";
-    getline(cin, npm);
-    kehadiran = bacaKomponen("Kehadiran ");
-    mingguan = bacaKomponen("Mingguan  ");
-    uts = bacaKomponen("UTS       ");
-    uas = bacaKomponen("UAS       ");
+    cin >> npm;
+    kehadiran = bacaKomponen("Kehadiran");
+    mingguan = bacaKomponen("Mingguan");
+    uts = bacaKomponen("UTS");
+    uas = bacaKomponen("UAS");
     cin.ignore(1000, '\n');
 }
 
@@ -175,6 +185,8 @@ double hitungNilaiAkhir(double kehadiran, double mingguan, double uts, double ua
     return kehadiran * BOBOT_KEHADIRAN + mingguan * BOBOT_MINGGUAN + uts * BOBOT_UTS + uas * BOBOT_UAS;
 }
 
+// TODO 4: if-else bertingkat v0.6, tetapi setiap cabang langsung return "A", "B+", dan seterusnya.
+//         Tidak perlu variabel huruf_mutu; return menghentikan fungsi saat itu juga.
 string hurufMutu(double nilai_akhir) {
     if (nilai_akhir >= 80) {
         return "A";
@@ -188,7 +200,7 @@ string hurufMutu(double nilai_akhir) {
         return "C";
     } else if (nilai_akhir >= 40) {
         return "D";
-    }
+    }       
     return "E";
 }
 
@@ -202,31 +214,37 @@ void cetakBaris(string nama, double nilai_akhir, string huruf, bool lulus) {
     }
 }
 
-// a sampai e adalah referensi ke jumlah_a sampai jumlah_e milik main.
+// TODO 5: switch v0.6 pada awal ('A' a++, 'B' b++, 'C' c++, 'D' d++, default e++).
+//         Karena parameternya referensi, a sampai e adalah jumlah_a sampai jumlah_e milik main.
 void perbaruiPenghitung(char awal, int& a, int& b, int& c, int& d, int& e) {
     switch (awal) {
-        case 'A':
+        case 'A' :
             a++;
             break;
-        case 'B':
+        case 'B' :
             b++;
             break;
-        case 'C':
+        case 'C' :
             c++;
             break;
-        case 'D':
+        case 'D' :
             d++;
             break;
-        default:
+        default :
             e++;
+            break;
+
     }
 }
 
-// a sampai e pass by value: fungsi ini hanya membaca.
+// TODO 6: pindahkan perulangan bersarang sebaran huruf v0.6 ke sini, termasuk baris judul "Sebaran huruf mutu:".
+//         Perhatikan a sampai e di sini pass by value: fungsi ini hanya membaca, tidak mengubah.
 void cetakSebaran(int a, int b, int c, int d, int e) {
-    cout << "\nSebaran huruf mutu:\n";
+ cout << "\nSebaran huruf mutu:\n";
+
     for (char huruf = 'A'; huruf <= 'E'; huruf++) {
         int banyak = 0;
+
         if (huruf == 'A') {
             banyak = a;
         } else if (huruf == 'B') {
@@ -240,9 +258,13 @@ void cetakSebaran(int a, int b, int c, int d, int e) {
         }
 
         cout << huruf << " | ";
+
         for (int j = 1; j <= banyak; j++) {
             cout << "#";
         }
+
         cout << " " << banyak << "\n";
     }
+
 }
+
